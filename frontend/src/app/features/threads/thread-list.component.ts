@@ -1,7 +1,9 @@
+// threads : custom thread list start
 /**
  * "For a custom thread list, use injectThreads", verbatim.
- * https://docs.copilotkit.ai/angular/strands-typescript/guides/threads-memory-attachments-headless
+ * https://docs.copilotkit.ai/angular/strands-typescript/headless-threads
  */
+
 import { Component } from '@angular/core';
 import { injectThreads } from '@copilotkit/angular';
 
@@ -28,13 +30,16 @@ import { injectThreads } from '@copilotkit/angular';
   `,
 })
 export class ThreadListComponent {
+  // threads : inject threads start
   readonly threads = injectThreads({
     agentId: 'support',
     limit: 20,
   });
+  // threads : inject threads end
 
   protected select(threadId: string): void {
     // Store this id and bind it to CopilotChat's threadId input.
     console.log(threadId);
   }
 }
+// threads : custom thread list end

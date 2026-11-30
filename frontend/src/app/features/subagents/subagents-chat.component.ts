@@ -1,88 +1,38 @@
 /**
- * "Rendering a live delegation log", from
- * https://docs.copilotkit.ai/angular/strands-typescript/multi-agent/subagents
- *
- * The class members are the guide's snippet. Two showcase-only details are
- * resolved here: `this.agentId` is `default`, because backend/main.ts adds the
- * sub-agent tools to the shared agent; and the `feature === "subagents"` guard
- * is dropped, since this component serves only the sub-agents demo. Template
- * and layout come from the Angular Showcase's agent-state-feature.component.ts,
- * with its showcase chat host replaced by a plain copilot-chat.
+ * HARNESS: Sub-agents demo host. The page's Angular snippet is a fragment of a Showcase class
+ * (`readDelegations`, `subAgentRendererConfig`, `SubAgentName`, `this.agentId`, `this.feature` are never
+ * defined; kept verbatim in doc-verbatim/multi-agent-subagents/), so this delegation log is written by the
+ * harness: it reads the `delegations` slot of the "subagents" agent's state, the slot the page's
+ * src/agent/state.ts writes (backend/subagents/, served by backend/main.ts on 8251 at /subagents).
  */
-import { Component, computed } from "@angular/core";
-import {
-  CopilotChat,
-  injectAgentStore,
-  registerRenderToolCall,
-} from "@copilotkit/angular";
+import { Component, computed } from '@angular/core';
+import { CopilotChat, injectAgentStore } from '@copilotkit/angular';
 
-import { DelegationLogComponent } from "./subagent-cards";
-import type { SubAgentName } from "./subagent-model";
-import { readDelegations } from "./subagent-model";
-import { subAgentRendererConfig } from "./subagent-renderer-config";
+type Delegation = { id: string; sub_agent: string; task: string; status: string; result: string };
 
 @Component({
-  selector: "app-subagents-chat",
-  imports: [CopilotChat, DelegationLogComponent],
+  selector: 'app-subagents-chat',
+  imports: [CopilotChat],
   template: `
-    <main class="subagents">
-      <aside aria-label="Live supervisor delegation state">
-        <showcase-delegation-log [delegations]="delegations()" />
-      </aside>
-      <section class="chat-surface" aria-label="CopilotKit assistant">
-        <copilot-chat />
+    <div style="display: flex; height: 100%">
+      <section style="width: 22rem; padding: 1rem; border-right: 1px solid #e2e8f0; overflow: auto">
+        <h3 style="font-weight: 600">Delegation log</h3>
+        @for (d of delegations(); track d.id) {
+          <article class="delegation" style="margin-top: 0.75rem">
+            <p style="font-weight: 600">{{ d.sub_agent }} · {{ d.status }}</p>
+            <p style="color: #475569; font-size: 0.85rem">{{ d.task }}</p>
+          </article>
+        } @empty {
+          <p style="color: #64748b">No delegations yet.</p>
+        }
       </section>
-    </main>
-  `,
-  styles: `
-    :host {
-      display: block;
-      height: 100%;
-    }
-    .chat-surface {
-      min-width: 0;
-      height: 100%;
-      background: #fff;
-    }
-    .subagents {
-      display: grid;
-      height: 100%;
-      grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.35fr);
-      gap: 1rem;
-      padding: 1rem;
-      background: #eef3f7;
-    }
-    .subagents aside {
-      min-width: 0;
-      overflow: auto;
-    }
-    .subagents .chat-surface {
-      overflow: hidden;
-      border: 1px solid #d8e0ea;
-      border-radius: 1rem;
-    }
-    @media (max-width: 52rem) {
-      .subagents {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto minmax(30rem, 55vh);
-        overflow: auto;
-      }
-    }
+      <div style="flex: 1; min-width: 0"><copilot-chat agentId="subagents" /></div>
+    </div>
   `,
 })
 export class SubagentsChatComponent {
-  private readonly agentStore = injectAgentStore("default");
-  protected readonly delegations = computed(() =>
-    readDelegations(this.agentStore().state()),
+  private readonly agentStore = injectAgentStore('subagents');
+  protected readonly delegations = computed( // HARNESS: the delegation log the page never shows (readDelegations is undefined)
+    () => ((this.agentStore().state() as { delegations?: Delegation[] } | undefined)?.delegations ?? []),
   );
-
-  constructor() {
-    this.registerSubAgent("research_agent");
-    this.registerSubAgent("writing_agent");
-    this.registerSubAgent("critique_agent");
-  }
-
-  private registerSubAgent(name: SubAgentName): void {
-    registerRenderToolCall(subAgentRendererConfig(name));
-  }
 }

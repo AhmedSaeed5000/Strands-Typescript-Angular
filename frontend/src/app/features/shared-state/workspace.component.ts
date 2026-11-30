@@ -1,8 +1,10 @@
+// shared state : read and write agent state start
 /**
  * "Read agent state", verbatim. Reads through `store().state()` so Angular
  * tracks changes; writes through the plain AG-UI agent at `store().agent`.
- * https://docs.copilotkit.ai/angular/strands-typescript/guides/shared-state
+ * https://docs.copilotkit.ai/angular/strands-typescript/shared-state
  */
+
 import { Component, computed } from '@angular/core';
 import { injectAgentStore } from '@copilotkit/angular';
 
@@ -28,10 +30,6 @@ const EMPTY_STATE: WorkspaceState = {
     <button type="button" (click)="setPriority('high')">
       Mark high priority
     </button>
-    <br>
-     <button type="button" (click)="setPriority('low')">
-      Mark low priority
-    </button>
   `,
 })
 export class WorkspaceComponent {
@@ -46,3 +44,4 @@ export class WorkspaceComponent {
     agent.setState({ ...current, priority });
   }
 }
+// shared state : read and write agent state end

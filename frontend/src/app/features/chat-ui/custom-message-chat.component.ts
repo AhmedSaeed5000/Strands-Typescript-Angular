@@ -1,9 +1,11 @@
+// chat ui : replace an assistant message component start
 /**
  * The second `SupportChatComponent` from "Replace an assistant message",
  * verbatim except for the class name and selector — the guide gives two
  * different components the same name and selector, and both are mounted here.
- * https://docs.copilotkit.ai/angular/strands-typescript/guides/chat-ui
+ * https://docs.copilotkit.ai/angular/strands-typescript/custom-look-and-feel/slots
  */
+
 import { Component } from '@angular/core';
 import { CopilotChat } from '@copilotkit/angular';
 
@@ -23,3 +25,4 @@ export class CustomMessageChatComponent {
   protected readonly assistantMessageComponent =
     CustomAssistantMessageComponent;
 }
+// chat ui : replace an assistant message component end

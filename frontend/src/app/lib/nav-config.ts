@@ -1,20 +1,13 @@
 /**
- * The nav, every route header, the demo links, and the README status table all
- * read from here, so a doc page and its implementation status are described
- * exactly once.
+ * The nav, every route header and the demo links read from here, so a doc page
+ * and its route are described once.
  *
- * Groups mirror the sidebar at https://docs.copilotkit.ai/angular/strands-typescript as of
- * DOC_SYNC_DATE. The last doc page covers four topics at once; it is split into
- * four routes here, which all point back at the same `docPath`.
+ * Groups follow the sidebar at
+ * https://docs.copilotkit.ai/angular/strands-typescript as of DOC_SYNC_DATE.
+ * Each route's `status` mirrors its page's status in ../../../../assignment.json.
  */
 
-/**
- * There is exactly one doc-sync date in this repo, and it is not here: it is
- * `syncedAt` in `doc-snapshot/manifest.json`, written every time the sync
- * button runs. A hand-maintained date alongside it only ever drifted out of
- * agreement with the machine one, so it was removed — `/doc-sync` is the
- * single place that answers "how current are these docs".
- */
+export const DOC_SYNC_DATE = '2026-11-20';
 export const DOCS_ROOT = 'https://docs.copilotkit.ai/angular/strands-typescript';
 
 /**
@@ -73,7 +66,7 @@ export const NAV: NavGroup[] = [
         title: 'Introduction',
         docPath: '/angular/strands-typescript',
         summary:
-          'What this harness covers and how the three processes fit together.',
+          'What this harness covers and how its processes fit together.',
         status: 'reference',
         statusNote: 'Landing page — orientation and a live connection check.',
       },
@@ -81,173 +74,42 @@ export const NAV: NavGroup[] = [
         path: '/quickstart',
         hasDemo: true,
         title: 'Quickstart',
-        docPath: '/angular/strands-typescript/quickstart',
+        docPath: '/angular/strands-typescript',
         summary:
-          'The smallest end-to-end path: an HttpAgent bound to the AWS Strands backend in Copilot Runtime, provideCopilotKit, and one copilot-chat.',
-        status: 'working',
+          'The smallest end-to-end path: an HttpAgent in Copilot Runtime pointed at the agent server, provideCopilotKit, and one copilot-chat.',
+        status: 'broken',
+        statusNote:
+          'The page gives only a fragment of the agent server and no Angular runtime server (FINDINGS.md #1).',
       },
     ],
   },
   {
     title: 'Guides',
     routes: [
-      {
-        path: '/chat-ui',
-        hasDemo: true,
-        title: 'Chat UI and customization',
-        docPath: '/angular/strands-typescript/guides/chat-ui',
-        summary:
-          'The four chat surfaces, a replaced assistant-message component, and scoped chat CSS.',
-        status: 'working',
-      },
-      {
-        path: '/frontend-tools-generative-ui',
-        hasDemo: true,
-        title: 'Frontend tools and generative UI',
-        docPath: '/angular/strands-typescript/guides/frontend-tools-generative-ui',
-        summary:
-          'A server-side tool call rendered by an Angular component, a display-only component the agent calls to show it, plus the sandboxed Open Generative UI path.',
-        status: 'working',
-      },
-      {
-        path: '/a2ui',
-        hasDemo: true,
-        title: 'A2UI schemas, styling, and recovery',
-        docPath: '/angular/strands-typescript/guides/a2ui',
-        summary:
-          'Declarative generative UI driven by the runtime A2UI middleware, with the guide’s recovery thresholds and catalog CSS.',
-        status: 'partial',
-        statusNote:
-          'Inert until a catalog is supplied. /info reports a2uiEnabled: true, but supplying a2ui.catalog is what actually registers the render_a2ui renderer — and the guide’s catalog snippet is not self-contained. See Known issues.',
-      },
-      {
-        path: '/voice-multimodal',
-        hasDemo: true,
-        title: 'Voice and multimodal input',
-        docPath: '/angular/strands-typescript/guides/voice-multimodal',
-        summary:
-          'The built-in microphone control, an attachments config, and a programmatically constructed multimodal message.',
-        status: 'partial',
-        statusNote:
-          'The microphone renders and records, but this repo’s runtime has no transcription service configured, so transcription fails by design.',
-      },
-      {
-        path: '/human-in-the-loop',
-        hasDemo: true,
-        title: 'Human-in-the-loop and interrupts',
-        docPath: '/angular/strands-typescript/guides/human-in-the-loop',
-        summary:
-          'A decision tool that pauses the run until the user answers, plus a headless interrupt controller.',
-        status: 'working',
-        statusNote:
-          'The tool path is live. The interrupt panel is mounted but stays idle unless the agent emits an AG-UI interrupt.',
-      },
-      {
-        path: '/shared-state',
-        hasDemo: true,
-        title: 'Shared state and agent context',
-        docPath: '/angular/strands-typescript/guides/shared-state',
-        summary:
-          'Reading and writing agent state through injectAgentStore, and publishing read-only app context two ways.',
-        status: 'working',
-      },
+      // HARNESS: Shared State / HITL / interrupts / WebMCP / Sub-agents pages.
+      { path: '/shared-state', hasDemo: true, title: 'Shared State', docPath: '/angular/strands-typescript/shared-state', summary: 'injectAgentStore read + agent.setState write.', status: 'broken' },
+      { path: '/agent-readonly', hasDemo: true, title: 'Agent Read-Only Context', docPath: '/angular/strands-typescript/shared-state/agent-readonly', summary: 'connectAgentContext and CopilotKitAgentContext.', status: 'working' },
+      { path: '/human-in-the-loop', hasDemo: true, title: 'HITL Overview', docPath: '/angular/strands-typescript/human-in-the-loop', summary: 'registerHumanInTheLoop decision tool.', status: 'working' },
+      { path: '/use-interrupt', hasDemo: true, title: 'Pausing the Agent for Input', docPath: '/angular/strands-typescript/human-in-the-loop/useInterrupt', summary: 'injectInterrupt typed controller.', status: 'broken' },
+      { path: '/headless-interrupts', hasDemo: true, title: 'Headless Interrupts', docPath: '/angular/strands-typescript/human-in-the-loop/headless', summary: 'store().interruptController.', status: 'broken' },
+      { path: '/webmcp', hasDemo: true, title: 'WebMCP', docPath: '/angular/strands-typescript/webmcp', summary: 'registerFrontendTool with webmcp.', status: 'working' },
+      { path: '/multi-agent-subagents', hasDemo: true, title: 'Sub-Agents', docPath: '/angular/strands-typescript/multi-agent/subagents', summary: 'Supervisor with sub-agent tools and a delegation log.', status: 'broken' },
     ],
   },
+  // HARNESS: chat UI / threads / inspector / auth pages.
   {
-    title: 'Threads, memory, attachments, headless',
+    title: 'Chat UI, threads, inspector, auth',
     routes: [
-      {
-        path: '/threads',
-        hasDemo: true,
-        title: 'Threads',
-        docPath: '/angular/strands-typescript/guides/threads-memory-attachments-headless',
-        summary:
-          'A hand-built thread list on injectThreads, and the drop-in CopilotThreadsDrawer beside a chat.',
-        status: 'partial',
-        premium: true,
-        statusNote:
-          'Thread endpoints come from the Enterprise Intelligence Platform. Unlicensed, the list stays empty and the drawer renders its locked state — which is the expected result here.',
-      },
-      {
-        path: '/memory',
-        hasDemo: true,
-        title: 'Memory',
-        docPath: '/angular/strands-typescript/guides/threads-memory-attachments-headless',
-        summary:
-          'injectMemories with the isAvailable() gate the guide requires before showing memory controls.',
-        status: 'partial',
-        premium: true,
-        statusNote:
-          'This runtime does not provide the memory routes, so isAvailable() is false and the guide’s fallback message is what renders.',
-      },
-      {
-        path: '/attachments',
-        hasDemo: true,
-        title: 'Attachments',
-        docPath: '/angular/strands-typescript/guides/threads-memory-attachments-headless',
-        summary:
-          'An AttachmentsConfig bound to copilot-chat, with the file picker, drag-and-drop, and paste.',
-        status: 'working',
-      },
-      {
-        path: '/headless',
-        hasDemo: true,
-        title: 'Headless UI',
-        docPath: '/angular/strands-typescript/guides/threads-memory-attachments-headless',
-        summary:
-          'A transcript and composer built from scratch on injectAgentStore and CopilotKitCore.runAgent.',
-        status: 'working',
-      },
-    ],
-  },
-  {
-    title: 'Runtime and protocol',
-    routes: [
-      {
-        path: '/copilot-runtime',
-        hasDemo: true,
-        title: 'Copilot Runtime',
-        docPath: '/angular/strands-typescript/copilot-runtime',
-        summary:
-          'A second agents-map key, my_agent, addressed from copilot-chat by that key alone.',
-        status: 'working',
-      },
-      {
-        path: '/ag-ui',
-        hasDemo: true,
-        title: 'AG-UI',
-        docPath: '/angular/strands-typescript/ag-ui',
-        summary:
-          'injectAgentStore signals for message count and run status, and a raw AG-UI event subscription on store().agent.',
-        status: 'working',
-      },
-    ],
-  },
-  {
-    title: 'Multi-agent',
-    routes: [
-      {
-        path: '/subagents',
-        hasDemo: true,
-        title: 'Sub-agents',
-        docPath: '/angular/strands-typescript/multi-agent/subagents',
-        summary:
-          'A supervisor delegating to research, writing, and critique sub-agents, with a live delegation log driven by shared state.',
-        status: 'working',
-      },
-    ],
-  },
-  {
-    title: 'Doc Sync',
-    routes: [
-      {
-        path: '/doc-sync',
-        title: 'Doc drift',
-        docPath: '/angular/strands-typescript',
-        summary:
-          'Re-fetches the markdown behind every tracked doc page and diffs it against the stored snapshot, flagging changes inside code blocks.',
-        status: 'reference',
-      },
+      { path: '/prebuilt-components', hasDemo: true, title: 'Prebuilt Components', docPath: '/angular/strands-typescript/prebuilt-components', summary: 'Prebuilt Components page, verbatim.', status: 'working' },
+      { path: '/multimodal-attachments', hasDemo: true, title: 'Multimodal Attachments', docPath: '/angular/strands-typescript/multimodal-attachments', summary: 'Multimodal Attachments page, verbatim.', status: 'working' },
+      { path: '/voice', hasDemo: true, title: 'Voice', docPath: '/angular/strands-typescript/voice', summary: 'Voice page, verbatim.', status: 'working' },
+      { path: '/clf-css', hasDemo: true, title: 'CSS Customization', docPath: '/angular/strands-typescript/custom-look-and-feel/css', summary: 'CSS Customization page, verbatim.', status: 'working' },
+      { path: '/clf-slots', hasDemo: true, title: 'Slots', docPath: '/angular/strands-typescript/custom-look-and-feel/slots', summary: 'Slots page, verbatim.', status: 'working' },
+      { path: '/clf-headless-ui', hasDemo: true, title: 'Headless UI', docPath: '/angular/strands-typescript/custom-look-and-feel/headless-ui', summary: 'Headless UI page, verbatim.', status: 'broken' },
+      { path: '/threads-drawer', hasDemo: true, title: 'Threads Drawer', docPath: '/angular/strands-typescript/prebuilt-components/copilot-threads-drawer', summary: 'Threads Drawer page, verbatim.', status: 'working' },
+      { path: '/headless-threads', hasDemo: true, title: 'Headless Threads', docPath: '/angular/strands-typescript/headless-threads', summary: 'Headless Threads page, verbatim.', status: 'working' },
+      { path: '/inspector', hasDemo: true, title: 'Inspector', docPath: '/angular/strands-typescript/inspector', summary: 'Inspector page, verbatim.', status: 'working' },
+      { path: '/auth', hasDemo: true, title: 'Authentication', docPath: '/angular/strands-typescript/auth', summary: 'Authentication page, verbatim.', status: 'working' },
     ],
   },
 ];

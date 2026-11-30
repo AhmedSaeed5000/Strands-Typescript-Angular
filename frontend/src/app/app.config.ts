@@ -4,27 +4,10 @@ import {
 } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideClientHydration } from '@angular/platform-browser';
-import {
-  provideCopilotKit,
-  type SandboxFunction,
-} from '@copilotkit/angular';
-import { z } from 'zod';
+import { provideCopilotKit } from '@copilotkit/angular';
 
 import { routes } from './app.routes';
 
-/**
- * Host function exposed to sandboxed Open Generative UI, verbatim from
- * https://docs.copilotkit.ai/angular/strands-typescript/guides/frontend-tools-generative-ui
- */
-const setDashboardFilter: SandboxFunction<{ filter: string }> = {
-  name: 'setDashboardFilter',
-  description: 'Set the active dashboard filter',
-  parameters: z.object({ filter: z.string() }),
-  handler: async ({ filter }) => {
-    sessionStorage.setItem('dashboard-filter', filter);
-    return { applied: filter };
-  },
-};
 
 
 /**
@@ -32,14 +15,14 @@ const setDashboardFilter: SandboxFunction<{ filter: string }> = {
  * route continues on every other route.
  *
  * `runtimeUrl` points at the Copilot Runtime from the quickstart — the
- * supported path, where the browser never talks to the AWS Strands agent
- * directly. The `HttpAgent` binding itself lives server-side in
- * frontend/server.ts.
+ * supported path, where the browser never talks to the agent server directly.
+ * The `HttpAgent` binding that reaches the agent server's AG-UI endpoint lives
+ * server-side in frontend/server.ts.
  *
  * `a2ui.recovery` and `openGenerativeUI.sandboxFunctions` are the A2UI and
  * generative-UI guide options. No `a2ui.catalog` is set yet — supplying one is
  * what actually registers the render_a2ui renderer, so A2UI stays inert until
- * a catalog is added. See README known issues.
+ * a catalog is added (FINDINGS.md #6).
  */
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -49,19 +32,19 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
     ),
     provideClientHydration(),
+    // quickstart : connect to copilot runtime start
     provideCopilotKit({
-      runtimeUrl: 'http://localhost:8200/api/copilotkit',
+      runtimeUrl: 'http://localhost:8250/api/copilotkit', // CHANGED: doc says :8200, runtime runs on 8250 (harness port)
+      // a2ui : recover incomplete streams start
       a2ui: {
         recovery: { showAfterMs: 2_000, showAfterAttempts: 2 },
       },
-      openGenerativeUI: {
-        // `sandboxFunctions` is typed `SandboxFunction[]`, i.e.
-        // `SandboxFunction<Record<string, unknown>>[]`, so the guide's
-        // `SandboxFunction<{ filter: string }>` is not assignable to it as
-        // written. Cast at the array site, the same idiom the docs use for the
-        // equivalent `component` variance problem. See README known issues.
-        sandboxFunctions: [setDashboardFilter as unknown as SandboxFunction],
-      },
+      // a2ui : recover incomplete streams end
+      // CHANGED: the Frontend tools page's Open Generative UI config (openGenerativeUI with
+      // setDashboardFilter) is kept verbatim in doc-verbatim/frontend-tools/app.config.ts, not here:
+      // registered at the root it gave every page's agent a generateSandboxedUi tool, which on the
+      // Native generative UI demo answered with an empty message instead of text.
     }),
+    // quickstart : connect to copilot runtime end
   ],
 };

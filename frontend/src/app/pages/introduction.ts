@@ -2,40 +2,29 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BackendHealth } from '../components/backend-health';
-import { DocDriftPanel } from '../components/doc-drift-panel';
 import { RouteHeader } from '../components/route-header';
 import { Callout, Panel, SourceCode } from '../components/ui';
-import { NAV } from '../lib/nav-config';
+import { DOC_SYNC_DATE, NAV } from '../lib/nav-config';
 
 @Component({
   selector: 'app-introduction-page',
-  imports: [
-    RouterLink,
-    RouteHeader,
-    BackendHealth,
-    DocDriftPanel,
-    Panel,
-    Callout,
-    SourceCode,
-  ],
+  imports: [RouterLink, RouteHeader, BackendHealth, Panel, Callout, SourceCode],
   template: `
     <app-route-header path="/" />
 
     <div class="space-y-6">
       <app-backend-health />
 
-      <doc-drift-panel />
-
       <ui-panel heading="What this is">
         <p class="text-sm text-slate-700">
-          A navigable test harness for the Angular + AWS Strands TypeScript section of the
-          CopilotKit docs. Every guide listed in the sidebar is a route, and
-          each route runs the thing its doc page teaches rather than restating
-          it.
+          A navigable test harness for the Angular + AWS Strands (TypeScript)
+          section of the CopilotKit docs. This harness covers the Quickstart page only; its
+          route runs the code the page gives. Docs snapshot:
+          {{ docSyncDate }}.
         </p>
         <p class="mt-3 text-sm text-slate-700">
           Routes with a live feature are split in two: the route itself holds
-          the notes, pass/fail criteria, and the exact source that runs, and
+          the exact source that runs, and
           <code class="rounded bg-slate-100 px-1">&lt;route&gt;/demo</code>
           holds just the running feature with no page chrome.
         </p>
@@ -44,31 +33,27 @@ import { NAV } from '../lib/nav-config';
       <ui-panel heading="Architecture">
         <pre
           class="overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs leading-relaxed text-slate-100"
-        ><code>Browser (Angular 22, zoneless)
+        ><code>Browser (Angular 22, ng serve on localhost:4250)
   &#124;  &#64;copilotkit/angular — provideCopilotKit, copilot-chat, signal APIs
-  &#124;  POST http://localhost:8200/api/copilotkit
+  &#124;  POST http://localhost:8250/api/copilotkit
   v
-Copilot Runtime  ·  localhost:8200        &#8592; Node, frontend/server.ts
-  &#124;  agents: &#123; default, support &#125; &#8594; new HttpAgent(&#123; url &#125;)
-  &#124;  POST http://localhost:8000/      &#8592; AG-UI over SSE
+Copilot Runtime  ·  localhost:8250        &#8592; Node, frontend/server.ts
+  &#124;  agents: &#123; default &#125; &#8594; new HttpAgent(&#123; url &#125;)
+  &#124;  POST http://localhost:8251/  &#8592; AG-UI over SSE
   v
-AWS Strands agent  ·  localhost:8000      &#8592; TypeScript / Express
-  &#124;  createStrandsApp(new StrandsAgent(&#123; agent &#125;), &#123; path: "/" &#125;)
+Strands agent  ·  localhost:8251   &#8592; Node / Express, backend/main.ts (createStrandsApp)
   v
-Model  (gpt-5.4)</code></pre>
+OpenAI</code></pre>
 
         <p class="mt-3 text-sm text-slate-700">
-          Three processes, not two. Unlike the React quickstart — where the
-          runtime lives inside the Next app — Angular has no server route, so
-          the runtime is its own Node process. The model key only ever reaches
-          the AWS Strands process.
+          Angular has no server route, so the runtime is its own Node process.
+          The model key only ever reaches the agent server.
         </p>
       </ui-panel>
 
-      <ui-callout title="Both backends must be running">
-        The chat will not stream if either process is down. Start the AWS Strands
-        agent with <code>npx tsx main.ts</code> from <code>backend/</code>, and the
-        runtime with <code>npm run runtime</code> from <code>frontend/</code>.
+      <ui-callout title="Every server must be running">
+        The chat will not stream if any process is down. Start everything with
+        <code>bash start-all.sh</code> from the repo root.
       </ui-callout>
 
       <ui-panel heading="Routes">
@@ -95,8 +80,8 @@ Model  (gpt-5.4)</code></pre>
 
       <ui-panel heading="The runtime binding">
         <p class="mb-3 text-sm text-slate-700">
-          This is the one file that ties CopilotKit to AWS Strands. It is read off disk
-          at build time, so what you see is what runs.
+          This is the file that ties CopilotKit to the agent server. It is read
+          off disk at build time, so what you see is what runs.
         </p>
         <ui-source path="server.ts" />
       </ui-panel>
@@ -105,4 +90,5 @@ Model  (gpt-5.4)</code></pre>
 })
 export default class IntroductionPage {
   protected readonly nav = NAV;
+  protected readonly docSyncDate = DOC_SYNC_DATE;
 }

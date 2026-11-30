@@ -2,7 +2,9 @@
 
 /* Quickstart step "Import the styles". Self-contained — the chat renders
    without any other CSS.
-   https://docs.copilotkit.ai/angular/strands-typescript/quickstart */
+   https://docs.copilotkit.ai/angular/strands-typescript */
+
+/* quickstart : import the styles start */
 @import '@copilotkit/angular/styles.css';
 
 /* ------------------------------------------------------------------ */
@@ -106,11 +108,50 @@ td > code {
   background: var(--code-bar);
 }
 
+.code-figure__path-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
 .code-figure__path {
   color: #b9c6de;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.72rem;
   word-break: break-all;
+}
+
+.code-figure__copy-path,
+.code-figure__open-ide {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid #2f3d5c;
+  border-radius: 0.35rem;
+  background: #141f33;
+  color: #a5b4cd;
+  font-size: 0.68rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.code-figure__copy-path:hover,
+.code-figure__open-ide:hover {
+  background: #22304d;
+  border-color: #3e517a;
+  color: #f1f5f9;
+}
+
+.code-figure__icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
 }
 
 .code-figure__meta {
@@ -245,10 +286,7 @@ td > code {
   font-weight: 700;
 }
 
-/* ------------------------------------------------------------------ */
-/* Chat UI guide — "Scope CSS changes"                                 */
-/* https://docs.copilotkit.ai/angular/strands-typescript/guides/chat-ui              */
-/* ------------------------------------------------------------------ */
+/* chat ui : scope css changes start */
 .support-chat .copilotKitUserMessage {
   color: white;
   background: #2563eb;
@@ -261,11 +299,9 @@ td > code {
   background: #eff6ff;
   border-radius: 0.75rem;
 }
+/* chat ui : scope css changes end */
 
-/* ------------------------------------------------------------------ */
-/* A2UI guide — "Style rendered components"                            */
-/* https://docs.copilotkit.ai/angular/strands-typescript/guides/a2ui                 */
-/* ------------------------------------------------------------------ */
+/* a2ui : style rendered components start */
 .a2ui-row {
   display: flex;
   flex-wrap: wrap;
@@ -291,7 +327,7 @@ td > code {
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 0.9rem;
-  background: white;
+  background: light-dark(white, #191a1e);
   box-shadow: 0 8px 22px -18px rgb(15 23 42 / 0.4);
 }
 
@@ -303,7 +339,7 @@ td > code {
 
 .a2ui-metric > span,
 .a2ui-metric > small {
-  color: var(--muted);
+  color: light-dark(var(--muted), #adadb2);
   font-size: 0.75rem;
 }
 
@@ -317,20 +353,33 @@ td > code {
   width: fit-content;
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
-  background: #eef2ff;
+  background: light-dark(#eef2ff, rgb(30 27 75 / 40%));
   font-size: 0.75rem;
   font-weight: 700;
 }
 
 .a2ui-status-success {
-  background: #dcfce7;
-  color: #166534;
+  background: light-dark(#dcfce7, rgb(5 46 22 / 40%));
+  color: light-dark(#166534, #86efac);
 }
 .a2ui-status-warning {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, rgb(69 26 3 / 40%));
+  color: light-dark(#92400e, #fcd34d);
 }
 .a2ui-status-error {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, rgb(69 10 10 / 40%));
+  color: light-dark(#991b1b, #fca5a5);
 }
+/* a2ui : style rendered components end */
+
+/* inspector : position the launcher start (https://docs.copilotkit.ai/angular/strands-typescript/inspector, verbatim) */
+cpk-web-inspector {
+  /* The panel is draggable and sets an inline transform. Neutralize it before
+     choosing a corner. */
+  transform: none !important;
+  top: auto !important;
+  bottom: 1rem !important;
+  left: 1rem !important;
+  right: auto !important;
+}
+/* inspector : position the launcher end */

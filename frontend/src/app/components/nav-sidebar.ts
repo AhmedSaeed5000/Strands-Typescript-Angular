@@ -15,7 +15,7 @@ import { StatusBadge } from './ui';
             class="mb-1 block h-1 w-8 rounded-full bg-[var(--accent)]"
             aria-hidden="true"
           ></span>
-          CopilotKit + AWS Strands TypeScript
+          CopilotKit + AWS Strands (TS)
           <span class="block text-xs font-medium text-[var(--muted)]">
             Angular test harness
           </span>

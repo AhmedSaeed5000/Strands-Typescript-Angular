@@ -12,43 +12,35 @@ import { Callout, Panel, SourceCode, TryIt } from '../components/ui';
     <div class="space-y-6">
       <ui-try-it>
         <p class="mt-1 text-slate-700">
-          Open the demo and send <em>Can you tell me a joke?</em>
+          Open the demo and send a message.
         </p>
         <p class="mt-2 text-slate-700">
-          <strong>Pass:</strong> tokens stream in one at a time and render as
-          markdown.
+          <strong>Pass:</strong> the reply streams in and renders as markdown.
           <strong>Fail:</strong> nothing streams — check the connection panel on
-          the Introduction route; one of the two backends is down.
+          the Introduction route; one of the servers is down.
         </p>
       </ui-try-it>
 
-      <ui-panel heading="1 · The runtime, bound to the AWS Strands agent">
+      <ui-panel heading="1 · The runtime, with an HttpAgent">
         <p class="mb-3 text-sm text-slate-700">
-          The Angular quickstart's backend step defers to the selected
-          integration: "Configure Copilot Runtime to register this backend as
-          the <code>default</code> agent at <code>/api/copilotkit</code>." So
-          the Node server below is the quickstart's, with
-          <code>BuiltInAgent</code> replaced by the
-          <code>HttpAgent</code> binding the AWS Strands quickstart uses to reach
-          a <code>createStrandsApp</code> backend.
+          The Angular quickstart shows no runtime server and no Strands agent, so
+          this Node listener (marked ADDED) registers the Strands agent server
+          (backend/main.ts) as the
+          <code>default</code> agent at <code>/api/copilotkit</code> with the
+          <code>HttpAgent</code> from <code>&#64;ag-ui/client</code>
+          (FINDINGS.md #1).
         </p>
         <ui-source path="server.ts" />
       </ui-panel>
 
       <ui-panel heading="2 · Import the styles">
-        <p class="mb-3 text-sm text-slate-700">
-          The package stylesheet is self-contained — the chat renders without
-          any other CSS. It is the first import in the global stylesheet, ahead
-          of this harness's own chrome.
-        </p>
         <ui-source path="src/styles.css" note="first ~10 lines are the doc step" />
       </ui-panel>
 
       <ui-panel heading="3 · Connect to Copilot Runtime">
         <p class="mb-3 text-sm text-slate-700">
-          One provider at the application root. The extra
-          <code>a2ui</code> and <code>openGenerativeUI</code> options belong to
-          later guides; the quickstart needs only <code>runtimeUrl</code>.
+          One provider at the application root; the quickstart needs only
+          <code>runtimeUrl</code>.
         </p>
         <ui-source path="src/app/app.config.ts" />
       </ui-panel>
@@ -58,22 +50,10 @@ import { Callout, Panel, SourceCode, TryIt } from '../components/ui';
       </ui-panel>
 
       <ui-callout title="Verify the runtime before blaming the frontend">
-        The quickstart's troubleshooting box prescribes one check:
-        <code>http://localhost:8200/api/copilotkit/info</code> should report the
+        <code>http://localhost:8250/api/copilotkit/info</code> should list the
         registered agents. The Introduction route probes exactly that.
       </ui-callout>
-
-  
     </div>
   `,
 })
-export default class QuickstartPage {
-  protected readonly builtInAgentSample = `const runtime = new CopilotRuntime({
-  agents: {
-    default: new BuiltInAgent({
-      model: "openai:gpt-5-mini",
-      prompt: "You are a helpful assistant for an Angular app.",
-    }),
-  },
-});`;
-}
+export default class QuickstartPage {}

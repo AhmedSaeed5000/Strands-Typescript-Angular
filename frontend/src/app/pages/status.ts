@@ -2,19 +2,18 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { StatusBadge } from '../components/ui';
-import { RouteStatusChatComponent } from '../features/route-status/route-status-chat.component';
-import { ALL_ROUTES, docUrl } from '../lib/nav-config';
+import { ALL_ROUTES, DOC_SYNC_DATE, docUrl } from '../lib/nav-config';
 
 @Component({
   selector: 'app-status-page',
-  imports: [RouterLink, StatusBadge, RouteStatusChatComponent],
+  imports: [RouterLink, StatusBadge],
   template: `
     <header class="mb-6 border-b border-slate-200 pb-5">
       <h1 class="text-2xl font-bold text-slate-900">Status overview</h1>
       <p class="mt-2 text-sm text-slate-600">
-        Every route and the doc page it tests. The doc-sync date lives on <a routerLink="/doc-sync" class="underline">/doc-sync</a>.
-        This table and the sidebar both read from
-        <code>src/app/lib/nav-config.ts</code>, so a status is stated once.
+        Every route and the doc page it tests. Docs synced {{ docSyncDate }}.
+        Statuses mirror <code>assignment.json</code>, the record per page;
+        <code>FINDINGS.md</code> says why a page fails.
       </p>
     </header>
 
@@ -72,26 +71,11 @@ import { ALL_ROUTES, docUrl } from '../lib/nav-config';
       implemented, but a license or a runtime capability outside this repo
       limits it. Reference: intentionally not a live feature.
     </p>
-
-    <section class="mt-10 border-t border-slate-200 pt-6">
-      <h2 class="text-lg font-semibold text-slate-900">Ask about the ledger</h2>
-      <p class="mt-2 mb-4 text-sm text-slate-600">
-        The same <code>ALL_ROUTES</code> array the table above renders is also
-        published to the agent as context, so it can answer from this repo's
-        records rather than from what it remembers about CopilotKit. Ask it for
-        a route — &ldquo;what's the status of /memory?&rdquo; — and it calls
-        <code>show_route_status</code> to render that one record as a card.
-        Ask for a route this harness does not have and it should say so and
-        name what the page did send, rather than produce a plausible card.
-      </p>
-      <div class="h-[32rem] overflow-hidden rounded-lg border border-slate-200">
-        <app-route-status-chat />
-      </div>
-    </section>
   `,
 })
 export default class StatusPage {
   protected readonly routes = ALL_ROUTES;
+  protected readonly docSyncDate = DOC_SYNC_DATE;
 
   protected doc(docPath: string): string {
     return docUrl({ docPath } as Parameters<typeof docUrl>[0]);

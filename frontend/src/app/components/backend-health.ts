@@ -6,12 +6,6 @@ interface Probe {
   hint: string;
   ok: boolean | null;
   detail: string;
-  /**
-   * Treat any HTTP response as "reachable", not just a 2xx. The AWS Strands
-   * AG-UI endpoint is POST-only, so a probing GET answers 404 — which still proves
-   * the process is listening.
-   */
-  anyStatus?: boolean;
 }
 
 /**
@@ -80,18 +74,19 @@ export class BackendHealth {
   protected readonly probes = signal<Probe[]>([
     {
       label: 'Copilot Runtime',
-      url: 'http://localhost:8200/api/copilotkit/info',
+      url: 'http://localhost:8250/api/copilotkit/info',
       hint: 'Start it with: npm run runtime',
       ok: null,
       detail: '',
     },
     {
-      label: 'AWS Strands agent',
-      url: 'http://localhost:8000/',
-      hint: 'Start it with: npx tsx main.ts (from backend/)',
+      // The AG-UI endpoint is POST-only; createStrandsApp's GET /ping is the
+      // reachability signal that the Strands agent server (backend/main.ts) is up.
+      label: 'Agent server',
+      url: 'http://localhost:8251/ping',
+      hint: 'Start it with: bash start-all.sh',
       ok: null,
       detail: '',
-      anyStatus: true,
     },
   ]);
 
@@ -107,7 +102,7 @@ export class BackendHealth {
           const response = await fetch(probe.url, { method: 'GET' });
           return {
             ...probe,
-            ok: probe.anyStatus ? true : response.ok,
+            ok: response.ok,
             detail: `${response.status} from ${probe.url}`,
           };
         } catch {

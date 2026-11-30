@@ -11,20 +11,9 @@
 import { Component } from '@angular/core';
 
 import { DemoFrame } from '../components/demo-frame';
-import { A2uiChatComponent } from '../features/a2ui/a2ui-chat.component';
-import { AgUiChatComponent } from '../features/ag-ui/ag-ui-chat.component';
-import { MediaChatComponent } from '../features/attachments/media-chat.component';
-import { ChatUiDemoComponent } from '../features/chat-ui/chat-ui-demo.component';
-import { MyAgentChatComponent } from '../features/copilot-runtime/my-agent-chat.component';
-import { HeadlessChatComponent } from '../features/headless/headless-chat.component';
 import { HitlChatComponent } from '../features/hitl/hitl-chat.component';
-import { MemoryDemoComponent } from '../features/memory/memory-demo.component';
-import { VoiceChatComponent } from '../features/media/voice-chat.component';
 import { QuickstartChat } from '../features/quickstart/quickstart-chat';
 import { SharedStateChatComponent } from '../features/shared-state/shared-state-chat.component';
-import { SubagentsChatComponent } from '../features/subagents/subagents-chat.component';
-import { ThreadsDemoComponent } from '../features/threads/threads-demo.component';
-import { ToolsChatComponent } from '../features/tools/tools-chat.component';
 
 @Component({
   selector: 'app-quickstart-demo',
@@ -35,39 +24,7 @@ import { ToolsChatComponent } from '../features/tools/tools-chat.component';
 })
 export class QuickstartDemo {}
 
-@Component({
-  selector: 'app-chat-ui-demo-page',
-  imports: [DemoFrame, ChatUiDemoComponent],
-  template: `<app-demo-frame backTo="/chat-ui"
-    ><app-chat-ui-demo
-  /></app-demo-frame>`,
-})
-export class ChatUiDemo {}
 
-@Component({
-  selector: 'app-tools-demo',
-  imports: [DemoFrame, ToolsChatComponent],
-  template: `<app-demo-frame backTo="/frontend-tools-generative-ui"
-    ><app-tools-chat
-  /></app-demo-frame>`,
-})
-export class ToolsDemo {}
-
-@Component({
-  selector: 'app-a2ui-demo',
-  imports: [DemoFrame, A2uiChatComponent],
-  template: `<app-demo-frame backTo="/a2ui"><app-a2ui-chat /></app-demo-frame>`,
-})
-export class A2uiDemo {}
-
-@Component({
-  selector: 'app-voice-demo',
-  imports: [DemoFrame, VoiceChatComponent],
-  template: `<app-demo-frame backTo="/voice-multimodal"
-    ><app-voice-chat
-  /></app-demo-frame>`,
-})
-export class VoiceDemo {}
 
 @Component({
   selector: 'app-hitl-demo',
@@ -87,64 +44,60 @@ export class HitlDemo {}
 })
 export class SharedStateDemo {}
 
-@Component({
-  selector: 'app-threads-demo-page',
-  imports: [DemoFrame, ThreadsDemoComponent],
-  template: `<app-demo-frame backTo="/threads"
-    ><app-threads-demo
-  /></app-demo-frame>`,
-})
-export class ThreadsDemo {}
+// HARNESS: demo routes for the guide pages (assignment.json).
+import { SubagentsChatComponent } from '../features/subagents/subagents-chat.component';
+import { OrderSearchComponent } from '../features/webmcp/order-search.component';
+import { CopilotChat } from '@copilotkit/angular';
 
-@Component({
-  selector: 'app-memory-demo-page',
-  imports: [DemoFrame, MemoryDemoComponent],
-  template: `<app-demo-frame backTo="/memory"
-    ><app-memory-demo
-  /></app-demo-frame>`,
-})
-export class MemoryDemo {}
-
-@Component({
-  selector: 'app-attachments-demo',
-  imports: [DemoFrame, MediaChatComponent],
-  template: `<app-demo-frame backTo="/attachments"
-    ><div style="height: 100%"><app-media-chat /></div
-  ></app-demo-frame>`,
-})
-export class AttachmentsDemo {}
-
-@Component({
-  selector: 'app-headless-demo',
-  imports: [DemoFrame, HeadlessChatComponent],
-  template: `<app-demo-frame backTo="/headless"
-    ><div style="height: 100%; overflow: auto; padding: 1rem">
-      <app-headless-chat /></div
-  ></app-demo-frame>`,
-})
-export class HeadlessDemo {}
-
-@Component({
-  selector: 'app-copilot-runtime-demo',
-  imports: [DemoFrame, MyAgentChatComponent],
-  template: `<app-demo-frame backTo="/copilot-runtime"
-    ><div style="height: 100%"><app-my-agent-chat /></div
-  ></app-demo-frame>`,
-})
-export class CopilotRuntimeDemo {}
-
-@Component({
-  selector: 'app-ag-ui-demo',
-  imports: [DemoFrame, AgUiChatComponent],
-  template: `<app-demo-frame backTo="/ag-ui"><app-ag-ui-chat /></app-demo-frame>`,
-})
-export class AgUiDemo {}
 
 @Component({
   selector: 'app-subagents-demo',
   imports: [DemoFrame, SubagentsChatComponent],
-  template: `<app-demo-frame backTo="/subagents"
-    ><app-subagents-chat
-  /></app-demo-frame>`,
+  template: `<app-demo-frame backTo="/multi-agent-subagents" heading="Sub-Agents"><app-subagents-chat /></app-demo-frame>`,
 })
 export class SubagentsDemo {}
+
+
+
+
+
+
+
+
+
+
+
+
+// HARNESS: demo routes for the Shared State / HITL / interrupt / WebMCP / Sub-agents pages .
+import { AgentReadonlyChatComponent } from '../features/shared-state/agent-readonly-chat.component';
+import { UseInterruptChatComponent } from '../features/hitl/use-interrupt-chat.component';
+import { HeadlessInterruptsChatComponent } from '../features/hitl/headless-interrupts-chat.component';
+import { WebmcpChatComponent } from '../features/webmcp/webmcp-chat.component';
+
+@Component({
+  selector: 'app-agent-readonly-demo',
+  imports: [DemoFrame, AgentReadonlyChatComponent],
+  template: `<app-demo-frame backTo="/agent-readonly" heading="Agent Read-Only Context"><app-agent-readonly-chat /></app-demo-frame>`,
+})
+export class AgentReadonlyDemo {}
+
+@Component({
+  selector: 'app-use-interrupt-demo',
+  imports: [DemoFrame, UseInterruptChatComponent],
+  template: `<app-demo-frame backTo="/use-interrupt" heading="Pausing the Agent for Input"><app-use-interrupt-chat /></app-demo-frame>`,
+})
+export class UseInterruptDemo {}
+
+@Component({
+  selector: 'app-headless-interrupts-demo',
+  imports: [DemoFrame, HeadlessInterruptsChatComponent],
+  template: `<app-demo-frame backTo="/headless-interrupts" heading="Headless Interrupts"><app-headless-interrupts-chat /></app-demo-frame>`,
+})
+export class HeadlessInterruptsDemo {}
+
+@Component({
+  selector: 'app-webmcp-chat-demo',
+  imports: [DemoFrame, WebmcpChatComponent],
+  template: `<app-demo-frame backTo="/webmcp" heading="WebMCP"><app-webmcp-chat /></app-demo-frame>`,
+})
+export class WebmcpChatDemo {}
