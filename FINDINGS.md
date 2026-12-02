@@ -31,6 +31,10 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/c
 - **Result:** the page's main feature (the live delegation log) can't be built in Angular without writing the log and the supervisor yourself.
 - HARNESS (not probed yet): `backend/subagents/` (the page's `state.ts` and `tools.ts` with ADDED imports, an ADDED supervisor in `agent.ts` wired like the Code tab's `toolBehaviors`, served at `/subagents`) and a HARNESS delegation log in `subagents-chat.component.ts`.
 
+### [Open Generative UI](https://docs.copilotkit.ai/angular/strands-typescript/generative-ui/open-generative-ui)
+**#15 The tool call is invoked and succeeds, but the UI itself does not render.**
+- **Result (team status document, 2026-12-02 alignment):** ❌. Status set from the team's document (Flow A2); the page is not filmed.
+
 ## Minor notes
 
 - Quickstart (agent from the React quickstart): the TypeScript install step never installs `openai`, which `@strands-agents/sdk/models/openai` needs: `npx tsx main.ts` stops with `ERR_MODULE_NOT_FOUND: Cannot find package 'openai'` (`npm install openai`, ADDED).

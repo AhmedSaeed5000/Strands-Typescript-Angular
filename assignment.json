@@ -256,9 +256,12 @@
    "child": true,
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    15
+   ],
    "notes": [
+    "Issue: the tool call is invoked and succeeds, but the UI itself does not render (team status document).",
     "status from the docs; to be confirmed by the first CI recording (owner: film directly, 2026-11-30)"
    ],
    "links": [],
